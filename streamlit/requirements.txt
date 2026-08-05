@@ -1,10 +1,9 @@
 streamlit
-scikit-learn
-xgboost
-pandas
+scikit-learn==1.6.1
 numpy
+scipy
 nltk
-fuzzywuzzy
-python-Levenshtein
-distance
 beautifulsoup4
+distance
+rapidfuzz
+python-Levenshtein
