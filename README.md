@@ -4,7 +4,7 @@
 
 If you've ever typed a question into Quora and thought *"someone has definitely asked this before, just... differently"* - you're right. That's the whole problem this repo tackles: teaching a model to look at two questions worded nothing alike and go **"yep, same question."**
 
-🔗 **Poke at the live demo:** [semantic-quora-1.onrender.com](https://semantic-quora-1.onrender.com)
+🔗 **The live demo:** [semantic-quora-1.onrender.com](https://semantic-quora-1.onrender.com)
 
 ---
 
@@ -89,4 +89,4 @@ MIT. Fork it, break it, learn from it, improve it - just keep the license around
 
 ## Author
 
-[Apoo3va](https://github.com/Apoo3va) — if this helped you understand semantic similarity a little better, a ⭐ on the repo goes a long way.
+[Apoo3va](https://github.com/Apoo3va) - if this helped you understand semantic similarity a little better, a ⭐ on the repo goes a long way.
