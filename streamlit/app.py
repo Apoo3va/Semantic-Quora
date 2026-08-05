@@ -1,9 +1,12 @@
 import streamlit as st
 import pickle, re, numpy as np
 from bs4 import BeautifulSoup
-from nltk.corpus import stopwords
 from fuzzywuzzy import fuzz
 import distance
+import nltk
+from nltk.corpus import stopwords
+
+nltk.download('stopwords')
 
 model = pickle.load(open('model.pkl', 'rb'))
 cv = pickle.load(open('cv.pkl', 'rb'))
