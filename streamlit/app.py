@@ -1,4 +1,3 @@
-```python
 import streamlit as st
 import pickle
 import re
@@ -10,14 +9,15 @@ import nltk
 from nltk.corpus import stopwords
 from scipy.sparse import hstack
 
-# Download NLTK data only if missing
+
+# Download stopwords only if needed
 try:
     nltk.data.find("corpora/stopwords")
 except LookupError:
     nltk.download("stopwords")
 
 
-# Load model and vectorizer only once
+# Load model and vectorizer once
 @st.cache_resource
 def load_resources():
     with open("model.pkl", "rb") as f:
@@ -37,7 +37,7 @@ STOP_WORDS = set(stopwords.words("english"))
 def preprocess(q):
     q = str(q).lower().strip()
 
-    q = q.replace("%", " percent")
+    q = q.replace("%", " percent ")
     q = q.replace("$", " dollar ")
     q = q.replace("₹", " rupee ")
     q = q.replace("€", " euro ")
@@ -55,7 +55,7 @@ def preprocess(q):
 
     q = BeautifulSoup(q, "html.parser").get_text()
 
-    q = re.sub(re.compile(r"\W"), " ", q).strip()
+    q = re.sub(r"\W", " ", q).strip()
 
     return q
 
@@ -69,8 +69,8 @@ def total_words(q1, q2):
 
 
 def token_features(q1, q2):
-    SAFE_DIV = 0.0001
 
+    SAFE_DIV = 0.0001
     f = [0.0] * 8
 
     t1 = q1.split()
@@ -105,6 +105,7 @@ def token_features(q1, q2):
 
 
 def length_features(q1, q2):
+
     f = [0.0] * 3
 
     t1 = q1.split()
@@ -120,17 +121,25 @@ def length_features(q1, q2):
 
     if strs:
         f[2] = len(strs[0]) / (min(len(q1), len(q2)) + 1)
+
     return f
+
+
 def fuzzy_features(q1, q2):
+
     return [
         fuzz.QRatio(q1, q2),
         fuzz.partial_ratio(q1, q2),
         fuzz.token_sort_ratio(q1, q2),
         fuzz.token_set_ratio(q1, q2)
     ]
+
+
 def query_point_creator(q1, q2):
+
     q1 = preprocess(q1)
     q2 = preprocess(q2)
+
     iq = [
         len(q1),
         len(q2),
@@ -140,10 +149,12 @@ def query_point_creator(q1, q2):
         total_words(q1, q2),
         round(common_words(q1, q2) / (total_words(q1, q2) + 0.0001), 2)
     ]
+
     iq.extend(token_features(q1, q2))
     iq.extend(length_features(q1, q2))
     iq.extend(fuzzy_features(q1, q2))
-    # Keep sparse matrix instead of converting to dense
+
+    # Keep sparse matrix to reduce RAM usage
     q1_bow = cv.transform([q1])
     q2_bow = cv.transform([q2])
 
@@ -152,20 +163,31 @@ def query_point_creator(q1, q2):
         q1_bow,
         q2_bow
     ])
-# Streamlit UI
+
+
+# Streamlit interface
+
 st.title("Quora Duplicate Question Detector")
+
 q1 = st.text_input("Question 1")
 q2 = st.text_input("Question 2")
+
+
 if st.button("Check"):
+
     if q1 and q2:
+
         x = query_point_creator(q1, q2)
-        pred = model.predict(x)[0]
-        proba = model.predict_proba(x)[0][1]
-        if pred == 1:
+
+        prediction = model.predict(x)[0]
+        probability = model.predict_proba(x)[0][1]
+
+        if prediction == 1:
             st.subheader("Duplicate ✅")
         else:
-            st.subheader("Not duplicate ❌")
-        st.write(f"Confidence: {proba:.2%}")
+            st.subheader("Not Duplicate ❌")
+
+        st.write(f"Confidence: {probability:.2%}")
+
     else:
-        st.warning("Enter both questions.")
-```
+        st.warning("Please enter both questions.")
